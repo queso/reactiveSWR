@@ -26,8 +26,10 @@ allow_paths:
   - "docs/**"  # API reference and spec
   - "README.md"  # root readme
 deny_paths:
-  - "src/index.ts"  # public exports of the package
+  - "src/{index,schema}.ts"  # package entry points
+  - "src/{server,testing}/index.ts"  # package entry points
   - "src/types.ts"  # public types
+  - "src/hooks/useSSEStream.ts"  # defines two more public types
   - "src/server/adapters/**"  # talks to users' databases; tests use fakes
   - "scripts/**"  # checks on the built package
   - "fixtures/**"  # the app CI uses to test the package
